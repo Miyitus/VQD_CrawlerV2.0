@@ -1,3 +1,7 @@
+<p align="center">
+  <img src="docs/vigipirate-triangle.png" alt="Vigipirate triangle, emblem of the VQD project" width="180">
+</p>
+
 # VQD_Crawler v2
 ## Vigipirate Quadcopter Drone (VQD), Level II: Counter-Surveillance Image Archive
 
@@ -238,3 +242,12 @@ Chamayou describes the drone as a machine that makes the target permanently legi
 | `BUILD.bat`, `build.sh`, `VQD_CRAWLER.spec` | Builds |
 | `tests/` | Offline tests: `python -m unittest discover tests` |
 | `LICENSE`, `NOTICE` | GPL v3 and copyright notice |
+| `docs/` | Project emblem and Level II poster |
+
+---
+
+## Level II recipe
+
+![Level II poster: vqd_crawler, surveil those who surveil you](docs/level2-recipe.png)
+
+*Concept poster, not documentation: its commands, figures and screens are illustrative. Follow the instructions above.*
