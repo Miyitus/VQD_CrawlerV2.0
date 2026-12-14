@@ -1,0 +1,48 @@
+# VQD_CRAWLER - .gitignore
+
+# Build output
+dist/
+build/
+*.spec.bak
+
+# Python
+__pycache__/
+*.py[cod]
+*.pyo
+*.pyd
+.Python
+*.egg-info/
+.eggs/
+
+# Archive (collected images - do not commit)
+archive/
+gallery/
+
+# Logs
+logs/
+*.log
+
+# API keys (never commit)
+.env
+secrets.json
+
+# OS
+.DS_Store
+Thumbs.db
+desktop.ini
+
+# Editor
+.vscode/
+.idea/
+*.swp
+*.swo
+
+# PyInstaller
+*.manifest
+warn-*.txt
+xref-*.html
+
+# Local test output and private notes
+*.csv
+PRIVATE_*
+CLAUDE.local.md

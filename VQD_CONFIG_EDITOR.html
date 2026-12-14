@@ -1,0 +1,1164 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>VQD_CRAWLER · Configuration Editor</title>
+<style>
+  @import url('https://fonts.googleapis.com/css2?family=IBM+Plex+Mono:wght@300;400;500;700&family=IBM+Plex+Sans:wght@300;400;500&display=swap');
+
+  :root {
+    --bg:       #111111;
+    --panel:    #1a1a1a;
+    --panel2:   #202020;
+    --border:   #2a2a2a;
+    --border2:  #383838;
+    --orange:   #f5a623;
+    --orange2:  #c07800;
+    --white:    #e0e0e0;
+    --grey:     #666;
+    --grey2:    #444;
+    --green:    #4caf50;
+    --red:      #e53935;
+    --blue:     #4fc3f7;
+    --font-mono: 'IBM Plex Mono', monospace;
+    --font-sans: 'IBM Plex Sans', sans-serif;
+  }
+
+  * { margin: 0; padding: 0; box-sizing: border-box; }
+
+  body {
+    background: var(--bg);
+    color: var(--white);
+    font-family: var(--font-sans);
+    font-size: 13px;
+    min-height: 100vh;
+  }
+
+  /* ── HEADER ──────────────────────────────────────────────────────── */
+  header {
+    display: flex;
+    align-items: center;
+    gap: 16px;
+    padding: 14px 24px;
+    border-bottom: 1px solid var(--border);
+    background: var(--panel);
+    position: sticky;
+    top: 0;
+    z-index: 100;
+  }
+  .logo { font-size: 22px; color: var(--orange); line-height: 1; }
+  .header-title { font-family: var(--font-mono); font-size: 13px; letter-spacing: 2px; color: var(--white); }
+  .header-sub   { font-size: 10px; color: var(--grey); letter-spacing: 1px; margin-top: 2px; }
+  .header-actions { margin-left: auto; display: flex; gap: 8px; }
+
+  /* ── LAYOUT ─────────────────────────────────────────────────────── */
+  .layout {
+    display: grid;
+    grid-template-columns: 200px 1fr;
+    height: calc(100vh - 53px);
+  }
+
+  /* ── SIDEBAR ─────────────────────────────────────────────────────── */
+  .sidebar {
+    background: var(--panel);
+    border-right: 1px solid var(--border);
+    overflow-y: auto;
+    padding: 12px 0;
+  }
+  .sidebar-section {
+    font-family: var(--font-mono);
+    font-size: 9px;
+    letter-spacing: 2px;
+    color: var(--grey);
+    padding: 12px 16px 4px;
+    text-transform: uppercase;
+  }
+  .nav-item {
+    display: flex;
+    align-items: center;
+    gap: 8px;
+    padding: 8px 16px;
+    cursor: pointer;
+    font-family: var(--font-mono);
+    font-size: 11px;
+    color: var(--grey);
+    border-left: 2px solid transparent;
+    transition: all 0.12s;
+    user-select: none;
+  }
+  .nav-item:hover { color: var(--white); background: var(--panel2); }
+  .nav-item.active { color: var(--orange); border-left-color: var(--orange); background: var(--panel2); }
+  .nav-dot { width: 6px; height: 6px; border-radius: 50%; background: var(--grey2); flex-shrink: 0; }
+  .nav-item.active .nav-dot { background: var(--orange); }
+
+  /* ── MAIN ────────────────────────────────────────────────────────── */
+  .main { overflow-y: auto; }
+  .tab-content { display: none; padding: 24px; }
+  .tab-content.active { display: block; }
+
+  /* ── SECTION HEADER ─────────────────────────────────────────────── */
+  .section-header {
+    display: flex;
+    align-items: baseline;
+    gap: 12px;
+    margin-bottom: 20px;
+    padding-bottom: 12px;
+    border-bottom: 1px solid var(--border);
+  }
+  .section-title {
+    font-family: var(--font-mono);
+    font-size: 14px;
+    letter-spacing: 2px;
+    color: var(--orange);
+    text-transform: uppercase;
+  }
+  .section-desc { font-size: 11px; color: var(--grey); }
+
+  /* ── BUTTONS ─────────────────────────────────────────────────────── */
+  .btn {
+    display: inline-flex;
+    align-items: center;
+    gap: 6px;
+    padding: 6px 14px;
+    border: none;
+    border-radius: 2px;
+    font-family: var(--font-mono);
+    font-size: 11px;
+    cursor: pointer;
+    transition: all 0.12s;
+    letter-spacing: 1px;
+  }
+  .btn-orange { background: var(--orange); color: #111; }
+  .btn-orange:hover { background: #ffc04a; }
+  .btn-ghost { background: transparent; color: var(--grey); border: 1px solid var(--border2); }
+  .btn-ghost:hover { color: var(--white); border-color: var(--grey); }
+  .btn-red { background: transparent; color: var(--red); border: 1px solid var(--red); }
+  .btn-red:hover { background: var(--red); color: white; }
+  .btn-green { background: var(--green); color: #111; }
+  .btn-green:hover { background: #6abf6e; }
+  .btn-sm { padding: 3px 8px; font-size: 10px; }
+
+  /* ── FORMS ───────────────────────────────────────────────────────── */
+  .field { margin-bottom: 14px; }
+  .field label {
+    display: block;
+    font-family: var(--font-mono);
+    font-size: 10px;
+    letter-spacing: 1px;
+    color: var(--grey);
+    margin-bottom: 5px;
+    text-transform: uppercase;
+  }
+  input[type=text], input[type=number], select, textarea {
+    width: 100%;
+    background: var(--panel2);
+    border: 1px solid var(--border2);
+    color: var(--white);
+    font-family: var(--font-mono);
+    font-size: 12px;
+    padding: 7px 10px;
+    border-radius: 2px;
+    outline: none;
+    transition: border-color 0.12s;
+  }
+  input[type=text]:focus, input[type=number]:focus,
+  select:focus, textarea:focus { border-color: var(--orange); }
+  textarea { resize: vertical; min-height: 80px; }
+  select option { background: var(--panel2); }
+
+  .checkbox-group { display: flex; gap: 12px; flex-wrap: wrap; margin-top: 4px; }
+  .checkbox-label {
+    display: flex;
+    align-items: center;
+    gap: 6px;
+    font-family: var(--font-mono);
+    font-size: 11px;
+    color: var(--grey);
+    cursor: pointer;
+    user-select: none;
+  }
+  .checkbox-label:hover { color: var(--white); }
+  input[type=checkbox] { accent-color: var(--orange); width: 14px; height: 14px; }
+
+  /* ── KEYWORD TAGS ────────────────────────────────────────────────── */
+  .tag-input-wrap {
+    border: 1px solid var(--border2);
+    background: var(--panel2);
+    border-radius: 2px;
+    padding: 6px 8px;
+    display: flex;
+    flex-wrap: wrap;
+    gap: 6px;
+    min-height: 42px;
+    align-items: flex-start;
+    cursor: text;
+    transition: border-color 0.12s;
+  }
+  .tag-input-wrap:focus-within { border-color: var(--orange); }
+  .tag {
+    display: inline-flex;
+    align-items: center;
+    gap: 4px;
+    background: var(--border2);
+    color: var(--white);
+    padding: 2px 8px;
+    border-radius: 2px;
+    font-family: var(--font-mono);
+    font-size: 11px;
+    white-space: nowrap;
+  }
+  .tag.gobierno { border-left: 2px solid var(--orange); }
+  .tag.oposicion { border-left: 2px solid var(--blue); }
+  .tag-del {
+    background: none; border: none; color: var(--grey);
+    cursor: pointer; font-size: 12px; line-height: 1; padding: 0 2px;
+  }
+  .tag-del:hover { color: var(--red); }
+  .tag-input {
+    background: none; border: none; outline: none;
+    color: var(--white); font-family: var(--font-mono);
+    font-size: 12px; min-width: 160px; flex: 1;
+  }
+
+  /* ── JOB CARDS ───────────────────────────────────────────────────── */
+  .job-grid { display: flex; flex-direction: column; gap: 8px; }
+  .job-card {
+    border: 1px solid var(--border);
+    background: var(--panel2);
+    border-radius: 2px;
+    overflow: hidden;
+  }
+  .job-card-header {
+    display: flex;
+    align-items: center;
+    gap: 10px;
+    padding: 8px 12px;
+    cursor: pointer;
+    user-select: none;
+  }
+  .job-card-header:hover { background: var(--panel); }
+  .job-robot {
+    font-family: var(--font-mono);
+    font-size: 10px;
+    letter-spacing: 1px;
+    padding: 2px 6px;
+    border-radius: 2px;
+  }
+  .job-robot.gobierno { background: var(--orange2); color: #111; }
+  .job-robot.oposicion { background: #1a3a5c; color: var(--blue); }
+  .job-year { font-family: var(--font-mono); font-size: 12px; color: var(--orange); width: 40px; }
+  .job-query { font-size: 12px; color: var(--grey); flex: 1; overflow: hidden; text-overflow: ellipsis; white-space: nowrap; }
+  .job-actions { display: flex; gap: 4px; }
+  .job-body { display: none; padding: 12px; border-top: 1px solid var(--border); }
+  .job-body.open { display: block; }
+  .form-row { display: grid; grid-template-columns: 1fr 1fr; gap: 12px; }
+
+  /* ── COLOR PICKER ────────────────────────────────────────────────── */
+  .color-grid { display: grid; grid-template-columns: repeat(auto-fill, minmax(200px, 1fr)); gap: 12px; }
+  .color-field { display: flex; align-items: center; gap: 10px; }
+  .color-field label { font-family: var(--font-mono); font-size: 10px; color: var(--grey); width: 120px; flex-shrink: 0; text-transform: uppercase; letter-spacing: 1px; }
+  input[type=color] { width: 36px; height: 28px; border: 1px solid var(--border2); background: none; cursor: pointer; border-radius: 2px; padding: 2px; }
+  .color-hex { font-family: var(--font-mono); font-size: 11px; width: 80px; }
+
+  /* ── PREVIEW ─────────────────────────────────────────────────────── */
+  .preview-bar {
+    display: flex;
+    align-items: center;
+    gap: 10px;
+    padding: 12px 16px;
+    border-radius: 2px;
+    margin-bottom: 16px;
+    transition: all 0.2s;
+  }
+  .preview-logo { font-size: 20px; font-weight: bold; }
+  .preview-title { font-family: var(--font-mono); font-size: 13px; font-weight: 700; }
+  .preview-sub { font-size: 10px; margin-top: 2px; }
+  .preview-btn { padding: 6px 14px; border: none; cursor: pointer; font-family: var(--font-mono); font-size: 11px; }
+
+  /* ── OUTPUT ──────────────────────────────────────────────────────── */
+  .output-box {
+    background: #0a0a0a;
+    border: 1px solid var(--border);
+    border-radius: 2px;
+    padding: 14px;
+    font-family: var(--font-mono);
+    font-size: 11px;
+    color: #aaa;
+    max-height: 400px;
+    overflow-y: auto;
+    white-space: pre;
+  }
+  .copy-row { display: flex; justify-content: flex-end; margin-top: 8px; }
+
+  /* ── TOAST ───────────────────────────────────────────────────────── */
+  .toast {
+    position: fixed;
+    bottom: 24px;
+    right: 24px;
+    background: var(--green);
+    color: #111;
+    font-family: var(--font-mono);
+    font-size: 11px;
+    letter-spacing: 1px;
+    padding: 10px 18px;
+    border-radius: 2px;
+    opacity: 0;
+    transform: translateY(8px);
+    transition: all 0.2s;
+    pointer-events: none;
+    z-index: 999;
+  }
+  .toast.show { opacity: 1; transform: translateY(0); }
+
+  /* ── DIVIDER ─────────────────────────────────────────────────────── */
+  hr { border: none; border-top: 1px solid var(--border); margin: 20px 0; }
+  .badge {
+    display: inline-block;
+    font-family: var(--font-mono);
+    font-size: 9px;
+    padding: 2px 6px;
+    border-radius: 2px;
+    background: var(--border2);
+    color: var(--grey);
+    letter-spacing: 1px;
+  }
+  .info-box {
+    background: var(--panel2);
+    border: 1px solid var(--border);
+    border-left: 3px solid var(--orange);
+    padding: 10px 14px;
+    font-size: 11px;
+    color: var(--grey);
+    margin-bottom: 16px;
+    line-height: 1.6;
+  }
+</style>
+</head>
+<body>
+
+<!-- HEADER -->
+<header>
+  <div class="logo">▲</div>
+  <div>
+    <div class="header-title">VQD_CRAWLER · CONFIG EDITOR</div>
+    <div class="header-sub">VIGIPIRATE CUADCOPTER DRONE · Miyö Van Stenis · 2026</div>
+  </div>
+  <div class="header-actions">
+    <button class="btn btn-ghost" onclick="exportAll()">⬇ EXPORT ALL</button>
+    <button class="btn btn-orange" onclick="showToast('Configuration saved')">✓ SAVE</button>
+  </div>
+</header>
+
+<div class="layout">
+
+  <!-- SIDEBAR -->
+  <nav class="sidebar">
+    <div class="sidebar-section">Configuration</div>
+    <div class="nav-item active" onclick="showTab('keywords')">
+      <div class="nav-dot"></div>Keywords
+    </div>
+    <div class="nav-item" onclick="showTab('jobs')">
+      <div class="nav-dot"></div>Search Jobs
+    </div>
+    <div class="nav-item" onclick="showTab('engines')">
+      <div class="nav-dot"></div>Search Engines
+    </div>
+    <div class="sidebar-section">Interface</div>
+    <div class="nav-item" onclick="showTab('theme')">
+      <div class="nav-dot"></div>Colors & Theme
+    </div>
+    <div class="nav-item" onclick="showTab('layout')">
+      <div class="nav-dot"></div>Layout & Fonts
+    </div>
+    <div class="sidebar-section">Output</div>
+    <div class="nav-item" onclick="showTab('export')">
+      <div class="nav-dot"></div>Export Files
+    </div>
+    <div class="nav-item" onclick="showTab('script')">
+      <div class="nav-dot"></div>Original Script
+    </div>
+  </nav>
+
+  <!-- MAIN -->
+  <div class="main">
+
+    <!-- ── KEYWORDS TAB ── -->
+    <div id="tab-keywords" class="tab-content active">
+      <div class="section-header">
+        <div class="section-title">Keywords</div>
+        <div class="section-desc">Political figures, institutions, and terms for the image search</div>
+      </div>
+
+      <div class="info-box">
+        Type a keyword and press <strong>Enter</strong> to add it. Click × to remove.
+        Orange tags = gobierno · Blue tags = oposicion · White tags = general
+      </div>
+
+      <div class="field">
+        <label>General / Institutional Keywords</label>
+        <div class="tag-input-wrap" onclick="this.querySelector('.tag-input').focus()">
+          <div id="tags-general" style="display:contents"></div>
+          <input class="tag-input" placeholder="type keyword + Enter" onkeydown="addTag(event,'general')">
+        </div>
+      </div>
+
+      <div class="field">
+        <label>Gobierno Figures & Keywords</label>
+        <div class="tag-input-wrap" onclick="this.querySelector('.tag-input').focus()">
+          <div id="tags-gobierno" style="display:contents"></div>
+          <input class="tag-input" placeholder="type keyword + Enter" onkeydown="addTag(event,'gobierno')">
+        </div>
+      </div>
+
+      <div class="field">
+        <label>Oposicion Figures & Keywords</label>
+        <div class="tag-input-wrap" onclick="this.querySelector('.tag-input').focus()">
+          <div id="tags-oposicion" style="display:contents"></div>
+          <input class="tag-input" placeholder="type keyword + Enter" onkeydown="addTag(event,'oposicion')">
+        </div>
+      </div>
+
+      <div style="display:flex; gap:8px; margin-top:16px">
+        <button class="btn btn-orange" onclick="generateJobsFromKeywords()">⚡ GENERATE SEARCH JOBS FROM KEYWORDS</button>
+        <button class="btn btn-ghost" onclick="loadDefaultKeywords()">↺ LOAD DEFAULTS</button>
+      </div>
+    </div>
+
+    <!-- ── JOBS TAB ── -->
+    <div id="tab-jobs" class="tab-content">
+      <div class="section-header">
+        <div class="section-title">Search Jobs</div>
+        <div class="section-desc">Each job = one search query for one robot + year</div>
+      </div>
+
+      <div style="display:flex; gap:8px; margin-bottom:16px">
+        <button class="btn btn-orange btn-sm" onclick="addJob()">+ ADD JOB</button>
+        <select id="filter-year" onchange="renderJobs()" style="width:100px">
+          <option value="">All years</option>
+        </select>
+        <select id="filter-robot" onchange="renderJobs()" style="width:120px">
+          <option value="">All robots</option>
+          <option value="gobierno">gobierno</option>
+          <option value="oposicion">oposicion</option>
+        </select>
+        <span class="badge" id="job-count">0 jobs</span>
+      </div>
+
+      <div class="job-grid" id="job-list"></div>
+    </div>
+
+    <!-- ── ENGINES TAB ── -->
+    <div id="tab-engines" class="tab-content">
+      <div class="section-header">
+        <div class="section-title">Search Engines</div>
+        <div class="section-desc">Configure which sources the crawler uses</div>
+      </div>
+
+      <div class="field">
+        <label>Active Sources</label>
+        <div class="checkbox-group">
+          <label class="checkbox-label"><input type="checkbox" id="eng-bing" checked> Bing Images</label>
+          <label class="checkbox-label"><input type="checkbox" id="eng-flickr" checked> Flickr</label>
+          <label class="checkbox-label"><input type="checkbox" id="eng-imgur" checked> Imgur</label>
+          <label class="checkbox-label"><input type="checkbox" id="eng-naver" checked> Naver</label>
+          <label class="checkbox-label"><input type="checkbox" id="eng-google" checked> Google (via icrawler)</label>
+        </div>
+      </div>
+
+      <hr>
+
+      <div class="field">
+        <label>Flickr API Key</label>
+        <input type="text" id="flickr-key" placeholder="Get free key at flickr.com/services/apps/create">
+      </div>
+
+      <div class="field">
+        <label>Max Images Per Query</label>
+        <input type="number" id="max-per-query" value="200" min="10" max="1000" style="width:120px">
+      </div>
+
+    </div>
+
+    <!-- ── THEME TAB ── -->
+    <div id="tab-theme" class="tab-content">
+      <div class="section-header">
+        <div class="section-title">Colors & Theme</div>
+        <div class="section-desc">Edit GUI colors — generates the Python color constants for VQD_CRAWLER_GUI.py</div>
+      </div>
+
+      <!-- Live preview -->
+      <div id="preview-bar" class="preview-bar" style="background:#252525; margin-bottom:20px">
+        <div id="pv-logo" class="preview-logo" style="color:#f5a623">▲</div>
+        <div>
+          <div id="pv-title" class="preview-title" style="color:#e0e0e0">VQD_CRAWLER</div>
+          <div id="pv-sub" class="preview-sub" style="color:#666">Vigipirate Quadcopter Drone</div>
+        </div>
+        <div style="margin-left:auto; display:flex; gap:8px">
+          <button id="pv-run" class="preview-btn" style="background:#f5a623; color:#111">▶ RUN</button>
+          <button id="pv-stop" class="preview-btn" style="background:#2a2a2a; color:#666">■ STOP</button>
+        </div>
+      </div>
+
+      <div class="color-grid" id="color-grid"></div>
+
+      <hr>
+      <button class="btn btn-orange" onclick="generateThemeCode()">⚡ GENERATE PYTHON CONSTANTS</button>
+      <button class="btn btn-ghost" style="margin-left:8px" onclick="resetTheme()">↺ RESET TO DEFAULT</button>
+
+      <div style="margin-top:16px; display:none" id="theme-output-wrap">
+        <div class="output-box" id="theme-output"></div>
+        <div class="copy-row">
+          <button class="btn btn-ghost btn-sm" onclick="copyOutput('theme-output')">⎘ COPY</button>
+        </div>
+      </div>
+    </div>
+
+    <!-- ── LAYOUT TAB ── -->
+    <div id="tab-layout" class="tab-content">
+      <div class="section-header">
+        <div class="section-title">Layout & Fonts</div>
+        <div class="section-desc">Window dimensions, panel widths, font sizes</div>
+      </div>
+
+      <div class="form-row">
+        <div class="field">
+          <label>Window Width (px)</label>
+          <input type="number" id="win-width" value="1200" min="800" max="2560">
+        </div>
+        <div class="field">
+          <label>Window Height (px)</label>
+          <input type="number" id="win-height" value="740" min="600" max="1440">
+        </div>
+      </div>
+      <div class="form-row">
+        <div class="field">
+          <label>Left Panel Width (px)</label>
+          <input type="number" id="panel-width" value="210" min="140" max="400">
+        </div>
+        <div class="field">
+          <label>Thumbnail Size (px)</label>
+          <input type="number" id="thumb-size" value="100" min="60" max="200">
+        </div>
+      </div>
+      <div class="form-row">
+        <div class="field">
+          <label>Base Font Size (pt)</label>
+          <input type="number" id="font-size" value="9" min="7" max="14">
+        </div>
+        <div class="field">
+          <label>Font Family</label>
+          <select id="font-family">
+            <option value="Arial">Arial (current)</option>
+            <option value="Courier New">Courier New</option>
+            <option value="Consolas">Consolas</option>
+            <option value="Segoe UI">Segoe UI</option>
+            <option value="Tahoma">Tahoma</option>
+          </select>
+        </div>
+      </div>
+      <hr>
+      <button class="btn btn-orange" onclick="generateLayoutCode()">⚡ GENERATE PYTHON CONSTANTS</button>
+      <div style="margin-top:16px; display:none" id="layout-output-wrap">
+        <div class="output-box" id="layout-output"></div>
+        <div class="copy-row">
+          <button class="btn btn-ghost btn-sm" onclick="copyOutput('layout-output')">⎘ COPY</button>
+        </div>
+      </div>
+    </div>
+
+    <!-- ── EXPORT TAB ── -->
+    <div id="tab-export" class="tab-content">
+      <div class="section-header">
+        <div class="section-title">Export Files</div>
+        <div class="section-desc">Download updated configuration files to replace in your VQD_CRAWLER folder</div>
+      </div>
+
+      <div class="info-box">
+        After exporting, replace the corresponding files in your <strong>vqd_crawler/</strong> folder,
+        then rebuild with <strong>BUILD.bat</strong> if you changed the GUI constants,
+        or just replace <strong>sources.json</strong> directly (no rebuild needed).
+      </div>
+
+      <div style="display:flex; flex-direction:column; gap:10px">
+        <div style="display:flex; align-items:center; gap:12px; padding:12px; background:var(--panel2); border:1px solid var(--border); border-radius:2px">
+          <div style="flex:1">
+            <div style="font-family:var(--font-mono); font-size:12px; color:var(--orange)">sources.json</div>
+            <div style="font-size:11px; color:var(--grey); margin-top:2px">Search jobs, keywords, API keys · No rebuild needed</div>
+          </div>
+          <button class="btn btn-orange btn-sm" onclick="exportSourcesJson()">⬇ DOWNLOAD</button>
+        </div>
+
+        <div style="display:flex; align-items:center; gap:12px; padding:12px; background:var(--panel2); border:1px solid var(--border); border-radius:2px">
+          <div style="flex:1">
+            <div style="font-family:var(--font-mono); font-size:12px; color:var(--orange)">vqd_theme.py</div>
+            <div style="font-size:11px; color:var(--grey); margin-top:2px">Color constants to paste into VQD_CRAWLER_GUI.py · Rebuild needed</div>
+          </div>
+          <button class="btn btn-orange btn-sm" onclick="exportThemePy()">⬇ DOWNLOAD</button>
+        </div>
+
+        <div style="display:flex; align-items:center; gap:12px; padding:12px; background:var(--panel2); border:1px solid var(--border); border-radius:2px">
+          <div style="flex:1">
+            <div style="font-family:var(--font-mono); font-size:12px; color:var(--orange)">vqd_config.json</div>
+            <div style="font-size:11px; color:var(--grey); margin-top:2px">Full config including theme + layout · Import back into this editor</div>
+          </div>
+          <button class="btn btn-green btn-sm" onclick="exportAll()">⬇ EXPORT ALL</button>
+        </div>
+
+        <div style="display:flex; align-items:center; gap:12px; padding:12px; background:var(--panel2); border:1px solid var(--border); border-radius:2px">
+          <div style="flex:1">
+            <div style="font-family:var(--font-mono); font-size:12px; color:var(--blue)">Import config</div>
+            <div style="font-size:11px; color:var(--grey); margin-top:2px">Load a previously exported vqd_config.json</div>
+          </div>
+          <label class="btn btn-ghost btn-sm" style="cursor:pointer">
+            ⬆ IMPORT <input type="file" accept=".json" style="display:none" onchange="importConfig(event)">
+          </label>
+        </div>
+      </div>
+    </div>
+
+    <!-- ── SCRIPT TAB ── -->
+    <div id="tab-script" class="tab-content">
+      <div class="section-header">
+        <div class="section-title">Original Script Reference</div>
+        <div class="section-desc">Vigipirate Script Document — 2015</div>
+      </div>
+      <div class="info-box">
+        Historical record of the 2015 script. Not used by VQD_Crawler v2; the .onion addresses are old v2 addresses that no longer work.
+      </div>
+      <div class="output-box" style="max-height:none">// Vigipirate Script Document
+// Author: Miyö Van Stenis
+// Year: 2015
+// Title: VIGIPIRATE CUADCOPTER DRONE PROJECT | SCRIPT / ALGORITHM
+// Link: http://vigipirate.miyovanstenis.com/
+
+/* GOOGLE PROTOCOL.JS
+   Powered with Google Script */
+
+searching on:
+  Google          - https://www.google.com
+  Yahoo           - https://search.yahoo.com/
+  DuckDuckGo      - https://duckduckgo.com/
+  Torch [TOR]     - http://xmh57jrzrnw6insl.onion/
+  DuckDuckGo [TOR]- https://3g2upl4pq6kufc4m.onion/
+  Torlinks [TOR]  - http://torlinkbgs6aabns.onion/
+  TorSearch [TOR] - http://kbhpodhnfxl3clb4.onion/
+  Onion Hound [TOR]- http://hound3hltdavasev.onion/
+
+Keywords:
+  Venezuela, Hugo Chavez, Nicolas Maduro, Diosdado Cabello,
+  CNE, Inflacion, Guarimberos, Guarimberos, Guerra economica,
+  Leopoldo Lopez, Henrique Capriles, Inflacion en Venezuela, Patria...
+
+CSE ID: 001945974636926700585:q-2gxepj2j0</div>
+    </div>
+
+  </div><!-- /main -->
+</div><!-- /layout -->
+
+<div class="toast" id="toast"></div>
+
+<script>
+// ── STATE ──────────────────────────────────────────────────────────────────
+const state = {
+  keywords: {
+    general: ["Venezuela","CNE","Consejo Nacional Electoral","Inflacion",
+      "Guarimberos","CICPC","DGCIM","GNB","Guardia Nacional Bolivariana",
+      "Ministerio Publico","PSUV","Narcotrafico","El Cartel de los Soles",
+      "Miraflores","Cuartel de la Montana","La Hoyada","El Helicoide",
+      "Tachira","Barinas","Patria","Grupo de Lima","Presos Politicos",
+      "Torturas Venezuela","La Tumba","ONU","Asamblea Nacional Constituyente",
+      "Fuerzas Armadas Venezolanas"],
+    gobierno: ["Hugo Chavez","Nicolas Maduro","Cilia Flores","Diosdado Cabello",
+      "Delcy Rodriguez","Vladimir Padrino Lopez","Tareck El Aissami",
+      "Nestor Reverol","Tarek William Saab","Tibisay Lucena","Iris Varela",
+      "Jorge Rodriguez Gomez","Elias Jaua","Aristobulo Isturiz",
+      "Luisa Ortega Diaz","Freddy Bernal","Hugo Carvajal","Adan Chavez",
+      "Argenis Chavez","Maria Gabriela Chavez","Rosines Chavez Rodriguez",
+      "Rosa Virginia Chavez","Jorge Arreaza","Francisco Flores de Freitas",
+      "Antonio Campo Flores","Pedro Carreno","Freddy Bernal","Willian Gil",
+      "Julio Chavez"],
+    oposicion: ["Leopoldo Lopez","Henrique Capriles","Juan Guaido",
+      "Carlos Vecchio","Fabiana Rosales","Henry Ramos Allup","Julio Borges",
+      "Tamara Suju","Henri Falcon","Lilian Tintori","Maria Corina Machado",
+      "Antonio Ledezma","Nelson Bocaranda","Diego Arria","Maria Lourdes Afiuni",
+      "Villca Fernandez","Gerardo Blyde","Daniel Ceballos","Stalin Gonzalez",
+      "Miguel Pizarro Rodriguez","Delsa Solorzano","Gustavo Marcano",
+      "Ramon Muchacho","David Smolansky","Freddy Guevara","Juan Requesens",
+      "Edmundo Gonzalez Urrutia","Lorem Saleh","Accion Democratica",
+      "Voluntad Popular","Un Nuevo Tiempo","Primero Justicia"]
+  },
+  jobs: [],
+  theme: {
+    BG: "#1c1c1c", PANEL: "#252525", DARKER: "#161616",
+    BORDER: "#3a3a3a", ORANGE: "#f5a623", WHITE: "#e8e8e8",
+    GREY: "#7a7a7a", GREEN: "#4caf50", RED: "#e53935", YELLOW: "#ffb300"
+  },
+  layout: {
+    winW: 1200, winH: 740, panelW: 210, thumbSize: 100,
+    fontSize: 9, fontFamily: "Arial"
+  }
+};
+
+// Load jobs from embedded sources
+const DEFAULT_JOBS = [
+  {"robot": "gobierno", "year": 2014, "query": "CNE Consejo Nacional Electoral Venezuela 2014", "sources": ["bing", "flickr", "imgur", "naver", "google"], "site_urls": [], "site_depth": 1},
+  {"robot": "gobierno", "year": 2014, "query": "PSUV Partido Socialista Unido Venezuela Miraflores 2014", "sources": ["bing", "flickr", "imgur", "naver", "google"], "site_urls": [], "site_depth": 1},
+  {"robot": "gobierno", "year": 2014, "query": "GNB Guardia Nacional Bolivariana Fuerzas Armadas Venezolanas 2014", "sources": ["bing", "flickr", "imgur", "naver", "google"], "site_urls": [], "site_depth": 1},
+  {"robot": "gobierno", "year": 2014, "query": "DGCIM CICPC Ministerio Publico Venezuela 2014", "sources": ["bing", "flickr", "imgur", "naver", "google"], "site_urls": [], "site_depth": 1},
+  {"robot": "oposicion", "year": 2014, "query": "Guarimberos Venezuela Inflacion Patria 2014", "sources": ["bing", "flickr", "imgur", "naver", "google"], "site_urls": [], "site_depth": 1},
+  {"robot": "oposicion", "year": 2014, "query": "Presos Politicos Venezuela La Tumba El Helicoide Tachira 2014", "sources": ["bing", "flickr", "imgur", "naver", "google"], "site_urls": [], "site_depth": 1},
+  {"robot": "oposicion", "year": 2014, "query": "Leopoldo Lopez Henrique Capriles Altamira Chacao 2014", "sources": ["bing", "flickr", "imgur", "naver", "google"], "site_urls": [], "site_depth": 1},
+  {"robot": "oposicion", "year": 2014, "query": "Lilian Tintori Maria Corina Machado Voluntad Popular 2014", "sources": ["bing", "flickr", "imgur", "naver", "google"], "site_urls": [], "site_depth": 1},
+  {"robot": "gobierno", "year": 2015, "query": "Nicolas Maduro Cilia Flores Miraflores Venezuela 2015", "sources": ["bing", "flickr", "imgur", "naver", "google"], "site_urls": [], "site_depth": 1},
+  {"robot": "gobierno", "year": 2015, "query": "Diosdado Cabello Delcy Rodriguez PSUV Venezuela 2015", "sources": ["bing", "flickr", "imgur", "naver", "google"], "site_urls": [], "site_depth": 1},
+  {"robot": "gobierno", "year": 2015, "query": "Vladimir Padrino Lopez Fuerzas Armadas Venezolanas 2015", "sources": ["bing", "flickr", "imgur", "naver", "google"], "site_urls": [], "site_depth": 1},
+  {"robot": "gobierno", "year": 2015, "query": "Tareck El Aissami Nestor Reverol Venezuela 2015", "sources": ["bing", "flickr", "imgur", "naver", "google"], "site_urls": [], "site_depth": 1},
+  {"robot": "gobierno", "year": 2015, "query": "Jorge Arreaza Elias Jaua Aristobulo Isturiz Venezuela 2015", "sources": ["bing", "flickr", "imgur", "naver", "google"], "site_urls": [], "site_depth": 1},
+  {"robot": "gobierno", "year": 2015, "query": "CNE Tibisay Lucena elecciones parlamentarias Venezuela 2015", "sources": ["bing", "flickr", "imgur", "naver", "google"], "site_urls": [], "site_depth": 1},
+  {"robot": "oposicion", "year": 2015, "query": "Asamblea Nacional Venezuela oposicion MUD 2015", "sources": ["bing", "flickr", "imgur", "naver", "google"], "site_urls": [], "site_depth": 1},
+  {"robot": "oposicion", "year": 2015, "query": "Henry Ramos Allup Julio Borges Primero Justicia 2015", "sources": ["bing", "flickr", "imgur", "naver", "google"], "site_urls": [], "site_depth": 1},
+  {"robot": "oposicion", "year": 2015, "query": "Stalin Gonzalez Freddy Guevara Un Nuevo Tiempo Venezuela 2015", "sources": ["bing", "flickr", "imgur", "naver", "google"], "site_urls": [], "site_depth": 1},
+  {"robot": "oposicion", "year": 2015, "query": "Inflacion Venezuela Guarimberos Libertad presos politicos 2015", "sources": ["bing", "flickr", "imgur", "naver", "google"], "site_urls": [], "site_depth": 1},
+  {"robot": "gobierno", "year": 2016, "query": "Nicolas Maduro Diosdado Cabello revocatorio Venezuela 2016", "sources": ["bing", "flickr", "imgur", "naver", "google"], "site_urls": [], "site_depth": 1},
+  {"robot": "gobierno", "year": 2016, "query": "Luisa Ortega Diaz Tarek William Saab Ministerio Publico 2016", "sources": ["bing", "flickr", "imgur", "naver", "google"], "site_urls": [], "site_depth": 1},
+  {"robot": "gobierno", "year": 2016, "query": "Iris Varela Jorge Rodriguez Freddy Bernal Venezuela 2016", "sources": ["bing", "flickr", "imgur", "naver", "google"], "site_urls": [], "site_depth": 1},
+  {"robot": "gobierno", "year": 2016, "query": "El Cartel de los Soles narcotrafico Venezuela Fuerzas Armadas 2016", "sources": ["bing", "flickr", "imgur", "naver", "google"], "site_urls": [], "site_depth": 1},
+  {"robot": "oposicion", "year": 2016, "query": "Leopoldo Lopez preso politico La Tumba Venezuela 2016", "sources": ["bing", "flickr", "imgur", "naver", "google"], "site_urls": [], "site_depth": 1},
+  {"robot": "oposicion", "year": 2016, "query": "Antonio Ledezma David Smolansky Ramón Muchacho Venezuela 2016", "sources": ["bing", "flickr", "imgur", "naver", "google"], "site_urls": [], "site_depth": 1},
+  {"robot": "oposicion", "year": 2016, "query": "Torturas Venezuela El Helicoide DGCIM presos 2016", "sources": ["bing", "flickr", "imgur", "naver", "google"], "site_urls": [], "site_depth": 1},
+  {"robot": "gobierno", "year": 2017, "query": "Asamblea Nacional Constituyente Venezuela Maduro 2017", "sources": ["bing", "flickr", "imgur", "naver", "google"], "site_urls": [], "site_depth": 1},
+  {"robot": "gobierno", "year": 2017, "query": "Diosdado Cabello Delcy Rodriguez Constituyente PSUV 2017", "sources": ["bing", "flickr", "imgur", "naver", "google"], "site_urls": [], "site_depth": 1},
+  {"robot": "gobierno", "year": 2017, "query": "GNB Guardia Nacional represion protesta Venezuela 2017", "sources": ["bing", "flickr", "imgur", "naver", "google"], "site_urls": [], "site_depth": 1},
+  {"robot": "gobierno", "year": 2017, "query": "Hugo Carvajal Adan Chavez Maria Gabriela Chavez Venezuela 2017", "sources": ["bing", "flickr", "imgur", "naver", "google"], "site_urls": [], "site_depth": 1},
+  {"robot": "oposicion", "year": 2017, "query": "Guarimberos protesta Venezuela Libertad represion 2017", "sources": ["bing", "flickr", "imgur", "naver", "google"], "site_urls": [], "site_depth": 1},
+  {"robot": "oposicion", "year": 2017, "query": "Juan Requesens Freddy Guevara Voluntad Popular Venezuela 2017", "sources": ["bing", "flickr", "imgur", "naver", "google"], "site_urls": [], "site_depth": 1},
+  {"robot": "oposicion", "year": 2017, "query": "Luisa Ortega Diaz exilio Grupo de Lima Venezuela 2017", "sources": ["bing", "flickr", "imgur", "naver", "google"], "site_urls": [], "site_depth": 1},
+  {"robot": "oposicion", "year": 2017, "query": "Tamara Suju Maria Lourdes Afiuni presos Venezuela 2017", "sources": ["bing", "flickr", "imgur", "naver", "google"], "site_urls": [], "site_depth": 1},
+  {"robot": "gobierno", "year": 2018, "query": "Nicolas Maduro elecciones presidenciales CNE Venezuela 2018", "sources": ["bing", "flickr", "imgur", "naver", "google"], "site_urls": [], "site_depth": 1},
+  {"robot": "gobierno", "year": 2018, "query": "Tareck El Aissami Narcotrafico sanciones EEUU Venezuela 2018", "sources": ["bing", "flickr", "imgur", "naver", "google"], "site_urls": [], "site_depth": 1},
+  {"robot": "gobierno", "year": 2018, "query": "Cuartel de la Montana Miraflores Barinas Chavez Venezuela 2018", "sources": ["bing", "flickr", "imgur", "naver", "google"], "site_urls": [], "site_depth": 1},
+  {"robot": "oposicion", "year": 2018, "query": "Henri Falcon Accion Democratica elecciones Venezuela 2018", "sources": ["bing", "flickr", "imgur", "naver", "google"], "site_urls": [], "site_depth": 1},
+  {"robot": "oposicion", "year": 2018, "query": "Henrique Capriles Carlos Vecchio exilio Venezuela 2018", "sources": ["bing", "flickr", "imgur", "naver", "google"], "site_urls": [], "site_depth": 1},
+  {"robot": "oposicion", "year": 2018, "query": "Inflacion Venezuela crisis humanitaria ONU migracion 2018", "sources": ["bing", "flickr", "imgur", "naver", "google"], "site_urls": [], "site_depth": 1},
+  {"robot": "gobierno", "year": 2019, "query": "Nicolas Maduro Juan Guaido gobierno paralelo Venezuela 2019", "sources": ["bing", "flickr", "imgur", "naver", "google"], "site_urls": [], "site_depth": 1},
+  {"robot": "gobierno", "year": 2019, "query": "Diosdado Cabello Vladimir Padrino Fuerzas Armadas lealtad 2019", "sources": ["bing", "flickr", "imgur", "naver", "google"], "site_urls": [], "site_depth": 1},
+  {"robot": "gobierno", "year": 2019, "query": "DGCIM CICPC Juan Requesens detenido Venezuela 2019", "sources": ["bing", "flickr", "imgur", "naver", "google"], "site_urls": [], "site_depth": 1},
+  {"robot": "oposicion", "year": 2019, "query": "Juan Guaido Fabiana Rosales Asamblea Nacional Venezuela 2019", "sources": ["bing", "flickr", "imgur", "naver", "google"], "site_urls": [], "site_depth": 1},
+  {"robot": "oposicion", "year": 2019, "query": "Maria Corina Machado Leopoldo Lopez exilio Colombia 2019", "sources": ["bing", "flickr", "imgur", "naver", "google"], "site_urls": [], "site_depth": 1},
+  {"robot": "oposicion", "year": 2019, "query": "Grupo de Lima ONU Venezuela migracion crisis 2019", "sources": ["bing", "flickr", "imgur", "naver", "google"], "site_urls": [], "site_depth": 1},
+  {"robot": "oposicion", "year": 2019, "query": "Villca Fernandez Gerardo Blyde Daniel Ceballos Venezuela 2019", "sources": ["bing", "flickr", "imgur", "naver", "google"], "site_urls": [], "site_depth": 1},
+  {"robot": "gobierno", "year": 2020, "query": "Nicolas Maduro PSUV elecciones legislativas Venezuela 2020", "sources": ["bing", "flickr", "imgur", "naver", "google"], "site_urls": [], "site_depth": 1},
+  {"robot": "gobierno", "year": 2020, "query": "Jorge Rodriguez Diosdado Asamblea Nacional Venezuela 2020", "sources": ["bing", "flickr", "imgur", "naver", "google"], "site_urls": [], "site_depth": 1},
+  {"robot": "oposicion", "year": 2020, "query": "Juan Guaido exilio diaspora venezolana represion 2020", "sources": ["bing", "flickr", "imgur", "naver", "google"], "site_urls": [], "site_depth": 1},
+  {"robot": "oposicion", "year": 2020, "query": "Miguel Pizarro Delsa Solorzano Gustavo Marcano Venezuela 2020", "sources": ["bing", "flickr", "imgur", "naver", "google"], "site_urls": [], "site_depth": 1},
+  {"robot": "oposicion", "year": 2020, "query": "Presos politicos Venezuela La Tumba El Helicoide ONU 2020", "sources": ["bing", "flickr", "imgur", "naver", "google"], "site_urls": [], "site_depth": 1},
+  {"robot": "gobierno", "year": 2021, "query": "Nicolas Maduro Diosdado Cabello Venezuela 2021", "sources": ["bing", "flickr", "imgur", "naver", "google"], "site_urls": [], "site_depth": 1},
+  {"robot": "gobierno", "year": 2021, "query": "Tareck El Aissami narcotrafico PDVSA Venezuela 2021", "sources": ["bing", "flickr", "imgur", "naver", "google"], "site_urls": [], "site_depth": 1},
+  {"robot": "oposicion", "year": 2021, "query": "Maria Corina Machado Plataforma Unitaria Venezuela 2021", "sources": ["bing", "flickr", "imgur", "naver", "google"], "site_urls": [], "site_depth": 1},
+  {"robot": "oposicion", "year": 2021, "query": "Freddy Guevara Nelson Bocaranda Diego Arria Venezuela 2021", "sources": ["bing", "flickr", "imgur", "naver", "google"], "site_urls": [], "site_depth": 1},
+  {"robot": "gobierno", "year": 2022, "query": "Nicolas Maduro Cilia Flores Venezuela negociaciones 2022", "sources": ["bing", "flickr", "imgur", "naver", "google"], "site_urls": [], "site_depth": 1},
+  {"robot": "gobierno", "year": 2022, "query": "El Cartel de los Soles narcotrafico Fuerzas Armadas Venezuela 2022", "sources": ["bing", "flickr", "imgur", "naver", "google"], "site_urls": [], "site_depth": 1},
+  {"robot": "oposicion", "year": 2022, "query": "Maria Corina Machado inhabilitacion Venezuela oposicion 2022", "sources": ["bing", "flickr", "imgur", "naver", "google"], "site_urls": [], "site_depth": 1},
+  {"robot": "oposicion", "year": 2022, "query": "Torturas Venezuela DGCIM presos politicos Amnistia 2022", "sources": ["bing", "flickr", "imgur", "naver", "google"], "site_urls": [], "site_depth": 1},
+  {"robot": "gobierno", "year": 2023, "query": "Nicolas Maduro Diosdado Cabello elecciones primarias Venezuela 2023", "sources": ["bing", "flickr", "imgur", "naver", "google"], "site_urls": [], "site_depth": 1},
+  {"robot": "oposicion", "year": 2023, "query": "Maria Corina Machado primarias Venezuela oposicion 2023", "sources": ["bing", "flickr", "imgur", "naver", "google"], "site_urls": [], "site_depth": 1},
+  {"robot": "oposicion", "year": 2023, "query": "Edmundo Gonzalez Urrutia Venezuela candidato oposicion 2023", "sources": ["bing", "flickr", "imgur", "naver", "google"], "site_urls": [], "site_depth": 1},
+  {"robot": "gobierno", "year": 2024, "query": "Nicolas Maduro CNE elecciones presidenciales fraude Venezuela 2024", "sources": ["bing", "flickr", "imgur", "naver", "google"], "site_urls": [], "site_depth": 1},
+  {"robot": "gobierno", "year": 2024, "query": "Diosdado Cabello Jorge Rodriguez represion postelecciones Venezuela 2024", "sources": ["bing", "flickr", "imgur", "naver", "google"], "site_urls": [], "site_depth": 1},
+  {"robot": "gobierno", "year": 2024, "query": "DGCIM CICPC detenciones terrorismo Venezuela postelecciones 2024", "sources": ["bing", "flickr", "imgur", "naver", "google"], "site_urls": [], "site_depth": 1},
+  {"robot": "oposicion", "year": 2024, "query": "Maria Corina Machado Edmundo Gonzalez fraude electoral Venezuela 2024", "sources": ["bing", "flickr", "imgur", "naver", "google"], "site_urls": [], "site_depth": 1},
+  {"robot": "oposicion", "year": 2024, "query": "Presos politicos Venezuela 2000 detenidos postelecciones 2024", "sources": ["bing", "flickr", "imgur", "naver", "google"], "site_urls": [], "site_depth": 1},
+  {"robot": "oposicion", "year": 2024, "query": "Rosinés Chávez Argenis Chavez Adan Chavez Venezuela 2024", "sources": ["bing", "flickr", "imgur", "naver", "google"], "site_urls": [], "site_depth": 1},
+  {"robot": "oposicion", "year": 2024, "query": "Libertad Venezuela ONU Amnistia Internacional represion 2024", "sources": ["bing", "flickr", "imgur", "naver", "google"], "site_urls": [], "site_depth": 1},
+  {"robot": "gobierno", "year": 2025, "query": "Nicolas Maduro inauguracion Venezuela gobierno 2025", "sources": ["bing", "flickr", "imgur", "naver", "google"], "site_urls": [], "site_depth": 1},
+  {"robot": "gobierno", "year": 2025, "query": "Diosdado Cabello Delcy Rodriguez Maduro Venezuela 2025", "sources": ["bing", "flickr", "imgur", "naver", "google"], "site_urls": [], "site_depth": 1},
+  {"robot": "oposicion", "year": 2025, "query": "Edmundo Gonzalez Urrutia exilio Maria Corina Venezuela 2025", "sources": ["bing", "flickr", "imgur", "naver", "google"], "site_urls": [], "site_depth": 1},
+  {"robot": "oposicion", "year": 2025, "query": "Venezuela represion exilio diaspora presos politicos 2025", "sources": ["bing", "flickr", "imgur", "naver", "google"], "site_urls": [], "site_depth": 1},
+  {"robot": "oposicion", "year": 2025, "query": "Lorem Saleh Tamara Suju derechos humanos Venezuela 2025", "sources": ["bing", "flickr", "imgur", "naver", "google"], "site_urls": [], "site_depth": 1},
+];
+state.jobs = JSON.parse(JSON.stringify(DEFAULT_JOBS));
+
+// ── TABS ───────────────────────────────────────────────────────────────────
+function showTab(name) {
+  document.querySelectorAll('.tab-content').forEach(t => t.classList.remove('active'));
+  document.querySelectorAll('.nav-item').forEach(n => n.classList.remove('active'));
+  document.getElementById('tab-' + name).classList.add('active');
+  event.currentTarget.classList.add('active');
+}
+
+// ── TAGS ───────────────────────────────────────────────────────────────────
+function renderTags() {
+  ['general','gobierno','oposicion'].forEach(cat => {
+    const container = document.getElementById('tags-' + cat);
+    const existing = container.querySelectorAll('.tag');
+    existing.forEach(t => t.remove());
+    state.keywords[cat].forEach((kw, i) => {
+      const tag = document.createElement('span');
+      tag.className = `tag ${cat === 'general' ? '' : cat}`;
+      tag.innerHTML = `${kw}<button class="tag-del" onclick="removeTag('${cat}',${i})">×</button>`;
+      container.insertBefore(tag, container.querySelector('.tag-input'));
+    });
+  });
+}
+
+function addTag(e, cat) {
+  if (e.key !== 'Enter') return;
+  const val = e.target.value.trim();
+  if (!val) return;
+  if (!state.keywords[cat].includes(val)) {
+    state.keywords[cat].push(val);
+    renderTags();
+  }
+  e.target.value = '';
+}
+
+function removeTag(cat, i) {
+  state.keywords[cat].splice(i, 1);
+  renderTags();
+}
+
+function loadDefaultKeywords() {
+  renderTags();
+  showToast('Default keywords loaded');
+}
+
+// ── JOBS ───────────────────────────────────────────────────────────────────
+function renderJobs() {
+  const list = document.getElementById('job-list');
+  const filterYear  = document.getElementById('filter-year').value;
+  const filterRobot = document.getElementById('filter-robot').value;
+
+  // Update year filter options
+  const years = [...new Set(state.jobs.map(j => j.year))].sort();
+  const yearSel = document.getElementById('filter-year');
+  const curYear = yearSel.value;
+  yearSel.innerHTML = '<option value="">All years</option>' +
+    years.map(y => `<option value="${y}" ${y==curYear?'selected':''}>${y}</option>`).join('');
+
+  const filtered = state.jobs.filter(j =>
+    (!filterYear  || j.year  == filterYear) &&
+    (!filterRobot || j.robot == filterRobot)
+  );
+
+  document.getElementById('job-count').textContent = `${filtered.length} / ${state.jobs.length} jobs`;
+
+  list.innerHTML = filtered.map((job, fi) => {
+    const i = state.jobs.indexOf(job);
+    return `
+    <div class="job-card">
+      <div class="job-card-header" onclick="toggleJob(${i})">
+        <span class="job-robot ${job.robot}">${job.robot}</span>
+        <span class="job-year">${job.year}</span>
+        <span class="job-query">${job.query}</span>
+        <div class="job-actions">
+          <button class="btn btn-red btn-sm" onclick="event.stopPropagation();removeJob(${i})">✕</button>
+        </div>
+      </div>
+      <div class="job-body" id="job-body-${i}">
+        <div class="form-row">
+          <div class="field">
+            <label>Robot</label>
+            <select onchange="state.jobs[${i}].robot=this.value;renderJobs()">
+              <option ${job.robot=='gobierno'?'selected':''}>gobierno</option>
+              <option ${job.robot=='oposicion'?'selected':''}>oposicion</option>
+            </select>
+          </div>
+          <div class="field">
+            <label>Year</label>
+            <input type="number" value="${job.year}" min="2012" max="2030"
+              onchange="state.jobs[${i}].year=+this.value;renderJobs()">
+          </div>
+        </div>
+        <div class="field">
+          <label>Search Query</label>
+          <input type="text" value="${job.query.replace(/&/g,'&amp;').replace(/"/g,'&quot;')}"
+            oninput="state.jobs[${i}].query=this.value">
+        </div>
+        <div class="field">
+          <label>Sources</label>
+          <div class="checkbox-group">
+            ${['bing','flickr','imgur','naver','google'].map(s => `
+              <label class="checkbox-label">
+                <input type="checkbox" ${job.sources.includes(s)?'checked':''}
+                  onchange="toggleSource(${i},'${s}',this.checked)"> ${s}
+              </label>`).join('')}
+          </div>
+        </div>
+      </div>
+    </div>`;
+  }).join('');
+}
+
+function toggleJob(i) {
+  const body = document.getElementById('job-body-' + i);
+  if (body) body.classList.toggle('open');
+}
+
+function addJob() {
+  const years = [...new Set(state.jobs.map(j => j.year))].sort();
+  const lastYear = years[years.length-1] || 2025;
+  state.jobs.push({robot:'gobierno', year:lastYear, query:'Venezuela ', sources:['bing','flickr','imgur','naver','google']});
+  renderJobs();
+  // Open the new job
+  setTimeout(() => {
+    const bodies = document.querySelectorAll('.job-body');
+    bodies[bodies.length-1]?.classList.add('open');
+  }, 50);
+}
+
+function removeJob(i) {
+  state.jobs.splice(i, 1);
+  renderJobs();
+}
+
+function toggleSource(i, src, on) {
+  const srcs = state.jobs[i].sources;
+  if (on && !srcs.includes(src)) srcs.push(src);
+  if (!on) state.jobs[i].sources = srcs.filter(s => s !== src);
+}
+
+function generateJobsFromKeywords() {
+  const years = [2014,2015,2016,2017,2018,2019,2020,2021,2022,2023,2024,2025];
+  const newJobs = [];
+
+  years.forEach(year => {
+    // Gobierno: chunk gobierno keywords 3 at a time
+    const gKws = state.keywords.gobierno;
+    for (let i=0; i<gKws.length; i+=3) {
+      const chunk = gKws.slice(i, i+3).join(' ');
+      newJobs.push({robot:'gobierno', year, query:`${chunk} Venezuela ${year}`, sources:['bing','flickr','imgur','naver','google']});
+    }
+    // Oposicion: chunk oposicion keywords 3 at a time
+    const oKws = state.keywords.oposicion;
+    for (let i=0; i<oKws.length; i+=3) {
+      const chunk = oKws.slice(i, i+3).join(' ');
+      newJobs.push({robot:'oposicion', year, query:`${chunk} Venezuela ${year}`, sources:['bing','flickr','imgur','naver','google']});
+    }
+    // General terms as gobierno
+    const gGen = state.keywords.general;
+    for (let i=0; i<gGen.length; i+=4) {
+      const chunk = gGen.slice(i, i+4).join(' ');
+      newJobs.push({robot:'gobierno', year, query:`${chunk} Venezuela ${year}`, sources:['bing','flickr','imgur','naver','google']});
+    }
+  });
+
+  state.jobs = newJobs;
+  renderJobs();
+  showToast(`Generated ${newJobs.length} jobs from keywords`);
+}
+
+// ── THEME ──────────────────────────────────────────────────────────────────
+const COLOR_LABELS = {
+  BG: "Background (main)", PANEL: "Panel background",
+  DARKER: "Tab/dark areas", BORDER: "Border lines",
+  ORANGE: "Accent / orange", WHITE: "Primary text",
+  GREY: "Secondary text", GREEN: "Running indicator",
+  RED: "Stop / error", YELLOW: "Warning"
+};
+
+function renderColorGrid() {
+  const grid = document.getElementById('color-grid');
+  grid.innerHTML = Object.entries(state.theme).map(([k, v]) => `
+    <div class="color-field">
+      <label>${COLOR_LABELS[k] || k}</label>
+      <input type="color" value="${v}" oninput="updateColor('${k}',this.value)">
+      <input class="color-hex" type="text" value="${v}"
+        oninput="updateColor('${k}',this.value)" onchange="updateColor('${k}',this.value)">
+    </div>`).join('');
+}
+
+function updateColor(key, val) {
+  if (!/^#[0-9a-fA-F]{6}$/.test(val)) return;
+  state.theme[key] = val;
+  // Update both inputs
+  document.querySelectorAll(`[oninput*="updateColor('${key}'"]`).forEach(el => {
+    if (el.type === 'color') el.value = val;
+    else el.value = val;
+  });
+  updatePreview();
+}
+
+function updatePreview() {
+  const t = state.theme;
+  document.getElementById('preview-bar').style.background   = t.PANEL;
+  document.getElementById('pv-logo').style.color            = t.ORANGE;
+  document.getElementById('pv-title').style.color           = t.WHITE;
+  document.getElementById('pv-sub').style.color             = t.GREY;
+  document.getElementById('pv-run').style.background        = t.ORANGE;
+  document.getElementById('pv-run').style.color             = t.BG;
+  document.getElementById('pv-stop').style.background       = t.BORDER;
+  document.getElementById('pv-stop').style.color            = t.GREY;
+}
+
+function resetTheme() {
+  state.theme = {
+    BG:"#1c1c1c",PANEL:"#252525",DARKER:"#161616",BORDER:"#3a3a3a",
+    ORANGE:"#f5a623",WHITE:"#e8e8e8",GREY:"#7a7a7a",GREEN:"#4caf50",
+    RED:"#e53935",YELLOW:"#ffb300"
+  };
+  renderColorGrid();
+  updatePreview();
+  showToast('Theme reset to default');
+}
+
+function generateThemeCode() {
+  const t = state.theme;
+  const code = `# ─── VQD CRAWLER THEME ──────────────────────────────────────
+# Generated by VQD Config Editor
+# Paste this block into VQD_CRAWLER_GUI.py replacing the color constants
+
+BG      = "${t.BG}"
+PANEL   = "${t.PANEL}"
+DARKER  = "${t.DARKER}"
+BORDER  = "${t.BORDER}"
+ORANGE  = "${t.ORANGE}"
+WHITE   = "${t.WHITE}"
+GREY    = "${t.GREY}"
+GREEN   = "${t.GREEN}"
+RED     = "${t.RED}"
+YELLOW  = "${t.YELLOW}"`;
+
+  document.getElementById('theme-output').textContent = code;
+  document.getElementById('theme-output-wrap').style.display = 'block';
+  showToast('Python constants generated');
+}
+
+// ── LAYOUT ─────────────────────────────────────────────────────────────────
+function generateLayoutCode() {
+  const l = {
+    winW:   +document.getElementById('win-width').value,
+    winH:   +document.getElementById('win-height').value,
+    panelW: +document.getElementById('panel-width').value,
+    thumb:  +document.getElementById('thumb-size').value,
+    fs:     +document.getElementById('font-size').value,
+    ff:     document.getElementById('font-family').value
+  };
+
+  const code = `# ─── VQD CRAWLER LAYOUT ─────────────────────────────────────
+# Generated by VQD Config Editor
+# Apply these values in VQD_CRAWLER_GUI.py
+
+# In __init__:
+self.geometry("${l.winW}x${l.winH}")
+self.minsize(900, 600)
+
+# In _build_left:
+left = tk.Frame(body, bg=PANEL, width=${l.panelW})
+
+# In ThumbnailGrid:
+THUMB = ${l.thumb}
+
+# Font (use in widget definitions as font=(FONT_FAMILY, FONT_SIZE)):
+FONT_FAMILY = "${l.ff}"
+FONT_SIZE   = ${l.fs}`;
+
+  document.getElementById('layout-output').textContent = code;
+  document.getElementById('layout-output-wrap').style.display = 'block';
+  showToast('Layout constants generated');
+}
+
+// ── EXPORT / IMPORT ────────────────────────────────────────────────────────
+function buildSourcesJson() {
+  const flickrKey = document.getElementById('flickr-key').value;
+  const maxPer    = +document.getElementById('max-per-query').value;
+  return {
+    _comment:  "VQD Crawler — Batch Configuration",
+    _comment2: "Author: Miyö Van Stenis | vigipirate.schloss-post.com",
+    flickr_api_key: flickrKey,
+    max_per_query:  maxPer,
+    jobs: state.jobs.map(j => ({...j, sources: j.sources.filter(
+      s => document.getElementById('eng-' + s).checked)}))
+  };
+}
+
+function exportSourcesJson() {
+  download('sources.json', JSON.stringify(buildSourcesJson(), null, 2));
+  showToast('sources.json downloaded');
+}
+
+function exportThemePy() {
+  generateThemeCode();
+  const code = document.getElementById('theme-output').textContent;
+  download('vqd_theme.py', code);
+  showToast('vqd_theme.py downloaded');
+}
+
+function exportAll() {
+  const config = {
+    sources:  buildSourcesJson(),
+    theme:    state.theme,
+    keywords: state.keywords,
+    layout: {
+      winW:      +document.getElementById('win-width').value,
+      winH:      +document.getElementById('win-height').value,
+      panelW:    +document.getElementById('panel-width').value,
+      thumbSize: +document.getElementById('thumb-size').value,
+      fontSize:  +document.getElementById('font-size').value,
+      fontFamily: document.getElementById('font-family').value
+    }
+  };
+  download('vqd_config.json', JSON.stringify(config, null, 2));
+  showToast('vqd_config.json exported');
+}
+
+function importConfig(event) {
+  const file = event.target.files[0];
+  if (!file) return;
+  const reader = new FileReader();
+  reader.onload = e => {
+    try {
+      const config = JSON.parse(e.target.result);
+      if (config.theme)    state.theme    = config.theme;
+      if (config.keywords) state.keywords = config.keywords;
+      const jobs = config.sources?.jobs || config.jobs;
+      if (jobs) state.jobs = jobs.filter(j => j.robot && j.year)
+                                 .map(j => ({sources: [], ...j}));
+      renderTags();
+      renderJobs();
+      renderColorGrid();
+      updatePreview();
+      if (config.layout) {
+        document.getElementById('win-width').value   = config.layout.winW   || 1200;
+        document.getElementById('win-height').value  = config.layout.winH   || 740;
+        document.getElementById('panel-width').value = config.layout.panelW || 210;
+        document.getElementById('thumb-size').value  = config.layout.thumbSize || 100;
+        document.getElementById('font-size').value   = config.layout.fontSize  || 9;
+        document.getElementById('font-family').value = config.layout.fontFamily || 'Arial';
+      }
+      showToast('Configuration imported');
+    } catch(err) {
+      alert('Invalid JSON file: ' + err.message);
+    }
+  };
+  reader.readAsText(file);
+}
+
+// ── UTILS ──────────────────────────────────────────────────────────────────
+function download(filename, content) {
+  const a = document.createElement('a');
+  a.href = URL.createObjectURL(new Blob([content], {type:'application/json'}));
+  a.download = filename;
+  a.click();
+}
+
+function copyOutput(id) {
+  const text = document.getElementById(id).textContent;
+  navigator.clipboard.writeText(text).then(() => showToast('Copied to clipboard'));
+}
+
+function showToast(msg) {
+  const t = document.getElementById('toast');
+  t.textContent = msg;
+  t.classList.add('show');
+  setTimeout(() => t.classList.remove('show'), 2200);
+}
+
+// ── INIT ───────────────────────────────────────────────────────────────────
+renderTags();
+renderJobs();
+renderColorGrid();
+updatePreview();
+</script>
+</body>
+</html>

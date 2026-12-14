@@ -1,0 +1,1054 @@
+{
+  "_comment": "VQD Crawler — Full Keyword Configuration",
+  "_comment2": "Based on original 2015 Vigipirate Script + updated to current Venezuela situation",
+  "_comment3": "Author: Miyö Van Stenis | vigipirate.schloss-post.com",
+  "_comment4": "Sources: Bing · Flickr · Imgur · Naver (up to 3000 results) · Google",
+  "flickr_api_key": "",
+  "max_per_query": 200,
+  "jobs": [
+    {
+      "_section": "INSTITUTIONAL — STATE APPARATUS",
+      "robot": "gobierno",
+      "year": 2014,
+      "query": "CNE Consejo Nacional Electoral Venezuela 2014",
+      "sources": [
+        "bing",
+        "flickr",
+        "imgur",
+        "naver",
+        "google"
+      ],
+      "site_urls": [],
+      "site_depth": 1
+    },
+    {
+      "robot": "gobierno",
+      "year": 2014,
+      "query": "PSUV Partido Socialista Unido Venezuela Miraflores 2014",
+      "sources": [
+        "bing",
+        "flickr",
+        "imgur",
+        "naver",
+        "google"
+      ],
+      "site_urls": [],
+      "site_depth": 1
+    },
+    {
+      "robot": "gobierno",
+      "year": 2014,
+      "query": "GNB Guardia Nacional Bolivariana Fuerzas Armadas Venezolanas 2014",
+      "sources": [
+        "bing",
+        "flickr",
+        "imgur",
+        "naver",
+        "google"
+      ],
+      "site_urls": [],
+      "site_depth": 1
+    },
+    {
+      "robot": "gobierno",
+      "year": 2014,
+      "query": "DGCIM CICPC Ministerio Publico Venezuela 2014",
+      "sources": [
+        "bing",
+        "flickr",
+        "imgur",
+        "naver",
+        "google"
+      ],
+      "site_urls": [],
+      "site_depth": 1
+    },
+    {
+      "robot": "oposicion",
+      "year": 2014,
+      "query": "Guarimberos Venezuela Inflacion Patria 2014",
+      "sources": [
+        "bing",
+        "flickr",
+        "imgur",
+        "naver",
+        "google"
+      ],
+      "site_urls": [],
+      "site_depth": 1
+    },
+    {
+      "robot": "oposicion",
+      "year": 2014,
+      "query": "Presos Politicos Venezuela La Tumba El Helicoide Tachira 2014",
+      "sources": [
+        "bing",
+        "flickr",
+        "imgur",
+        "naver",
+        "google"
+      ],
+      "site_urls": [],
+      "site_depth": 1
+    },
+    {
+      "robot": "oposicion",
+      "year": 2014,
+      "query": "Leopoldo Lopez Henrique Capriles Altamira Chacao 2014",
+      "sources": [
+        "bing",
+        "flickr",
+        "imgur",
+        "naver",
+        "google"
+      ],
+      "site_urls": [],
+      "site_depth": 1
+    },
+    {
+      "robot": "oposicion",
+      "year": 2014,
+      "query": "Lilian Tintori Maria Corina Machado Voluntad Popular 2014",
+      "sources": [
+        "bing",
+        "flickr",
+        "imgur",
+        "naver",
+        "google"
+      ],
+      "site_urls": [],
+      "site_depth": 1
+    },
+    {
+      "_section": "2015",
+      "robot": "gobierno",
+      "year": 2015,
+      "query": "Nicolas Maduro Cilia Flores Miraflores Venezuela 2015",
+      "sources": [
+        "bing",
+        "flickr",
+        "imgur",
+        "naver",
+        "google"
+      ],
+      "site_urls": [],
+      "site_depth": 1
+    },
+    {
+      "robot": "gobierno",
+      "year": 2015,
+      "query": "Diosdado Cabello Delcy Rodriguez PSUV Venezuela 2015",
+      "sources": [
+        "bing",
+        "flickr",
+        "imgur",
+        "naver",
+        "google"
+      ],
+      "site_urls": [],
+      "site_depth": 1
+    },
+    {
+      "robot": "gobierno",
+      "year": 2015,
+      "query": "Vladimir Padrino Lopez Fuerzas Armadas Venezolanas 2015",
+      "sources": [
+        "bing",
+        "flickr",
+        "imgur",
+        "naver",
+        "google"
+      ],
+      "site_urls": [],
+      "site_depth": 1
+    },
+    {
+      "robot": "gobierno",
+      "year": 2015,
+      "query": "Tareck El Aissami Nestor Reverol Venezuela 2015",
+      "sources": [
+        "bing",
+        "flickr",
+        "imgur",
+        "naver",
+        "google"
+      ],
+      "site_urls": [],
+      "site_depth": 1
+    },
+    {
+      "robot": "gobierno",
+      "year": 2015,
+      "query": "Jorge Arreaza Elias Jaua Aristobulo Isturiz Venezuela 2015",
+      "sources": [
+        "bing",
+        "flickr",
+        "imgur",
+        "naver",
+        "google"
+      ],
+      "site_urls": [],
+      "site_depth": 1
+    },
+    {
+      "robot": "gobierno",
+      "year": 2015,
+      "query": "CNE Tibisay Lucena elecciones parlamentarias Venezuela 2015",
+      "sources": [
+        "bing",
+        "flickr",
+        "imgur",
+        "naver",
+        "google"
+      ],
+      "site_urls": [],
+      "site_depth": 1
+    },
+    {
+      "robot": "oposicion",
+      "year": 2015,
+      "query": "Asamblea Nacional Venezuela oposicion MUD 2015",
+      "sources": [
+        "bing",
+        "flickr",
+        "imgur",
+        "naver",
+        "google"
+      ],
+      "site_urls": [],
+      "site_depth": 1
+    },
+    {
+      "robot": "oposicion",
+      "year": 2015,
+      "query": "Henry Ramos Allup Julio Borges Primero Justicia 2015",
+      "sources": [
+        "bing",
+        "flickr",
+        "imgur",
+        "naver",
+        "google"
+      ],
+      "site_urls": [],
+      "site_depth": 1
+    },
+    {
+      "robot": "oposicion",
+      "year": 2015,
+      "query": "Stalin Gonzalez Freddy Guevara Un Nuevo Tiempo Venezuela 2015",
+      "sources": [
+        "bing",
+        "flickr",
+        "imgur",
+        "naver",
+        "google"
+      ],
+      "site_urls": [],
+      "site_depth": 1
+    },
+    {
+      "robot": "oposicion",
+      "year": 2015,
+      "query": "Inflacion Venezuela Guarimberos Libertad presos politicos 2015",
+      "sources": [
+        "bing",
+        "flickr",
+        "imgur",
+        "naver",
+        "google"
+      ],
+      "site_urls": [],
+      "site_depth": 1
+    },
+    {
+      "_section": "2016",
+      "robot": "gobierno",
+      "year": 2016,
+      "query": "Nicolas Maduro Diosdado Cabello revocatorio Venezuela 2016",
+      "sources": [
+        "bing",
+        "flickr",
+        "imgur",
+        "naver",
+        "google"
+      ],
+      "site_urls": [],
+      "site_depth": 1
+    },
+    {
+      "robot": "gobierno",
+      "year": 2016,
+      "query": "Luisa Ortega Diaz Tarek William Saab Ministerio Publico 2016",
+      "sources": [
+        "bing",
+        "flickr",
+        "imgur",
+        "naver",
+        "google"
+      ],
+      "site_urls": [],
+      "site_depth": 1
+    },
+    {
+      "robot": "gobierno",
+      "year": 2016,
+      "query": "Iris Varela Jorge Rodriguez Freddy Bernal Venezuela 2016",
+      "sources": [
+        "bing",
+        "flickr",
+        "imgur",
+        "naver",
+        "google"
+      ],
+      "site_urls": [],
+      "site_depth": 1
+    },
+    {
+      "robot": "gobierno",
+      "year": 2016,
+      "query": "El Cartel de los Soles narcotrafico Venezuela Fuerzas Armadas 2016",
+      "sources": [
+        "bing",
+        "flickr",
+        "imgur",
+        "naver",
+        "google"
+      ],
+      "site_urls": [],
+      "site_depth": 1
+    },
+    {
+      "robot": "oposicion",
+      "year": 2016,
+      "query": "Leopoldo Lopez preso politico La Tumba Venezuela 2016",
+      "sources": [
+        "bing",
+        "flickr",
+        "imgur",
+        "naver",
+        "google"
+      ],
+      "site_urls": [],
+      "site_depth": 1
+    },
+    {
+      "robot": "oposicion",
+      "year": 2016,
+      "query": "Antonio Ledezma David Smolansky Ramón Muchacho Venezuela 2016",
+      "sources": [
+        "bing",
+        "flickr",
+        "imgur",
+        "naver",
+        "google"
+      ],
+      "site_urls": [],
+      "site_depth": 1
+    },
+    {
+      "robot": "oposicion",
+      "year": 2016,
+      "query": "Torturas Venezuela El Helicoide DGCIM presos 2016",
+      "sources": [
+        "bing",
+        "flickr",
+        "imgur",
+        "naver",
+        "google"
+      ],
+      "site_urls": [],
+      "site_depth": 1
+    },
+    {
+      "_section": "2017",
+      "robot": "gobierno",
+      "year": 2017,
+      "query": "Asamblea Nacional Constituyente Venezuela Maduro 2017",
+      "sources": [
+        "bing",
+        "flickr",
+        "imgur",
+        "naver",
+        "google"
+      ],
+      "site_urls": [],
+      "site_depth": 1
+    },
+    {
+      "robot": "gobierno",
+      "year": 2017,
+      "query": "Diosdado Cabello Delcy Rodriguez Constituyente PSUV 2017",
+      "sources": [
+        "bing",
+        "flickr",
+        "imgur",
+        "naver",
+        "google"
+      ],
+      "site_urls": [],
+      "site_depth": 1
+    },
+    {
+      "robot": "gobierno",
+      "year": 2017,
+      "query": "GNB Guardia Nacional represion protesta Venezuela 2017",
+      "sources": [
+        "bing",
+        "flickr",
+        "imgur",
+        "naver",
+        "google"
+      ],
+      "site_urls": [],
+      "site_depth": 1
+    },
+    {
+      "robot": "gobierno",
+      "year": 2017,
+      "query": "Hugo Carvajal Adan Chavez Maria Gabriela Chavez Venezuela 2017",
+      "sources": [
+        "bing",
+        "flickr",
+        "imgur",
+        "naver",
+        "google"
+      ],
+      "site_urls": [],
+      "site_depth": 1
+    },
+    {
+      "robot": "oposicion",
+      "year": 2017,
+      "query": "Guarimberos protesta Venezuela Libertad represion 2017",
+      "sources": [
+        "bing",
+        "flickr",
+        "imgur",
+        "naver",
+        "google"
+      ],
+      "site_urls": [],
+      "site_depth": 1
+    },
+    {
+      "robot": "oposicion",
+      "year": 2017,
+      "query": "Juan Requesens Freddy Guevara Voluntad Popular Venezuela 2017",
+      "sources": [
+        "bing",
+        "flickr",
+        "imgur",
+        "naver",
+        "google"
+      ],
+      "site_urls": [],
+      "site_depth": 1
+    },
+    {
+      "robot": "oposicion",
+      "year": 2017,
+      "query": "Luisa Ortega Diaz exilio Grupo de Lima Venezuela 2017",
+      "sources": [
+        "bing",
+        "flickr",
+        "imgur",
+        "naver",
+        "google"
+      ],
+      "site_urls": [],
+      "site_depth": 1
+    },
+    {
+      "robot": "oposicion",
+      "year": 2017,
+      "query": "Tamara Suju Maria Lourdes Afiuni presos Venezuela 2017",
+      "sources": [
+        "bing",
+        "flickr",
+        "imgur",
+        "naver",
+        "google"
+      ],
+      "site_urls": [],
+      "site_depth": 1
+    },
+    {
+      "_section": "2018",
+      "robot": "gobierno",
+      "year": 2018,
+      "query": "Nicolas Maduro elecciones presidenciales CNE Venezuela 2018",
+      "sources": [
+        "bing",
+        "flickr",
+        "imgur",
+        "naver",
+        "google"
+      ],
+      "site_urls": [],
+      "site_depth": 1
+    },
+    {
+      "robot": "gobierno",
+      "year": 2018,
+      "query": "Tareck El Aissami Narcotrafico sanciones EEUU Venezuela 2018",
+      "sources": [
+        "bing",
+        "flickr",
+        "imgur",
+        "naver",
+        "google"
+      ],
+      "site_urls": [],
+      "site_depth": 1
+    },
+    {
+      "robot": "gobierno",
+      "year": 2018,
+      "query": "Cuartel de la Montana Miraflores Barinas Chavez Venezuela 2018",
+      "sources": [
+        "bing",
+        "flickr",
+        "imgur",
+        "naver",
+        "google"
+      ],
+      "site_urls": [],
+      "site_depth": 1
+    },
+    {
+      "robot": "oposicion",
+      "year": 2018,
+      "query": "Henri Falcon Accion Democratica elecciones Venezuela 2018",
+      "sources": [
+        "bing",
+        "flickr",
+        "imgur",
+        "naver",
+        "google"
+      ],
+      "site_urls": [],
+      "site_depth": 1
+    },
+    {
+      "robot": "oposicion",
+      "year": 2018,
+      "query": "Henrique Capriles Carlos Vecchio exilio Venezuela 2018",
+      "sources": [
+        "bing",
+        "flickr",
+        "imgur",
+        "naver",
+        "google"
+      ],
+      "site_urls": [],
+      "site_depth": 1
+    },
+    {
+      "robot": "oposicion",
+      "year": 2018,
+      "query": "Inflacion Venezuela crisis humanitaria ONU migracion 2018",
+      "sources": [
+        "bing",
+        "flickr",
+        "imgur",
+        "naver",
+        "google"
+      ],
+      "site_urls": [],
+      "site_depth": 1
+    },
+    {
+      "_section": "2019",
+      "robot": "gobierno",
+      "year": 2019,
+      "query": "Nicolas Maduro Juan Guaido gobierno paralelo Venezuela 2019",
+      "sources": [
+        "bing",
+        "flickr",
+        "imgur",
+        "naver",
+        "google"
+      ],
+      "site_urls": [],
+      "site_depth": 1
+    },
+    {
+      "robot": "gobierno",
+      "year": 2019,
+      "query": "Diosdado Cabello Vladimir Padrino Fuerzas Armadas lealtad 2019",
+      "sources": [
+        "bing",
+        "flickr",
+        "imgur",
+        "naver",
+        "google"
+      ],
+      "site_urls": [],
+      "site_depth": 1
+    },
+    {
+      "robot": "gobierno",
+      "year": 2019,
+      "query": "DGCIM CICPC Juan Requesens detenido Venezuela 2019",
+      "sources": [
+        "bing",
+        "flickr",
+        "imgur",
+        "naver",
+        "google"
+      ],
+      "site_urls": [],
+      "site_depth": 1
+    },
+    {
+      "robot": "oposicion",
+      "year": 2019,
+      "query": "Juan Guaido Fabiana Rosales Asamblea Nacional Venezuela 2019",
+      "sources": [
+        "bing",
+        "flickr",
+        "imgur",
+        "naver",
+        "google"
+      ],
+      "site_urls": [],
+      "site_depth": 1
+    },
+    {
+      "robot": "oposicion",
+      "year": 2019,
+      "query": "Maria Corina Machado Leopoldo Lopez exilio Colombia 2019",
+      "sources": [
+        "bing",
+        "flickr",
+        "imgur",
+        "naver",
+        "google"
+      ],
+      "site_urls": [],
+      "site_depth": 1
+    },
+    {
+      "robot": "oposicion",
+      "year": 2019,
+      "query": "Grupo de Lima ONU Venezuela migracion crisis 2019",
+      "sources": [
+        "bing",
+        "flickr",
+        "imgur",
+        "naver",
+        "google"
+      ],
+      "site_urls": [],
+      "site_depth": 1
+    },
+    {
+      "robot": "oposicion",
+      "year": 2019,
+      "query": "Villca Fernandez Gerardo Blyde Daniel Ceballos Venezuela 2019",
+      "sources": [
+        "bing",
+        "flickr",
+        "imgur",
+        "naver",
+        "google"
+      ],
+      "site_urls": [],
+      "site_depth": 1
+    },
+    {
+      "_section": "2020",
+      "robot": "gobierno",
+      "year": 2020,
+      "query": "Nicolas Maduro PSUV elecciones legislativas Venezuela 2020",
+      "sources": [
+        "bing",
+        "flickr",
+        "imgur",
+        "naver",
+        "google"
+      ],
+      "site_urls": [],
+      "site_depth": 1
+    },
+    {
+      "robot": "gobierno",
+      "year": 2020,
+      "query": "Jorge Rodriguez Diosdado Asamblea Nacional Venezuela 2020",
+      "sources": [
+        "bing",
+        "flickr",
+        "imgur",
+        "naver",
+        "google"
+      ],
+      "site_urls": [],
+      "site_depth": 1
+    },
+    {
+      "robot": "oposicion",
+      "year": 2020,
+      "query": "Juan Guaido exilio diaspora venezolana represion 2020",
+      "sources": [
+        "bing",
+        "flickr",
+        "imgur",
+        "naver",
+        "google"
+      ],
+      "site_urls": [],
+      "site_depth": 1
+    },
+    {
+      "robot": "oposicion",
+      "year": 2020,
+      "query": "Miguel Pizarro Delsa Solorzano Gustavo Marcano Venezuela 2020",
+      "sources": [
+        "bing",
+        "flickr",
+        "imgur",
+        "naver",
+        "google"
+      ],
+      "site_urls": [],
+      "site_depth": 1
+    },
+    {
+      "robot": "oposicion",
+      "year": 2020,
+      "query": "Presos politicos Venezuela La Tumba El Helicoide ONU 2020",
+      "sources": [
+        "bing",
+        "flickr",
+        "imgur",
+        "naver",
+        "google"
+      ],
+      "site_urls": [],
+      "site_depth": 1
+    },
+    {
+      "_section": "2021-2026 CURRENT SITUATION",
+      "robot": "gobierno",
+      "year": 2021,
+      "query": "Nicolas Maduro Diosdado Cabello Venezuela 2021",
+      "sources": [
+        "bing",
+        "flickr",
+        "imgur",
+        "naver",
+        "google"
+      ],
+      "site_urls": [],
+      "site_depth": 1
+    },
+    {
+      "robot": "gobierno",
+      "year": 2021,
+      "query": "Tareck El Aissami narcotrafico PDVSA Venezuela 2021",
+      "sources": [
+        "bing",
+        "flickr",
+        "imgur",
+        "naver",
+        "google"
+      ],
+      "site_urls": [],
+      "site_depth": 1
+    },
+    {
+      "robot": "oposicion",
+      "year": 2021,
+      "query": "Maria Corina Machado Plataforma Unitaria Venezuela 2021",
+      "sources": [
+        "bing",
+        "flickr",
+        "imgur",
+        "naver",
+        "google"
+      ],
+      "site_urls": [],
+      "site_depth": 1
+    },
+    {
+      "robot": "oposicion",
+      "year": 2021,
+      "query": "Freddy Guevara Nelson Bocaranda Diego Arria Venezuela 2021",
+      "sources": [
+        "bing",
+        "flickr",
+        "imgur",
+        "naver",
+        "google"
+      ],
+      "site_urls": [],
+      "site_depth": 1
+    },
+    {
+      "robot": "gobierno",
+      "year": 2022,
+      "query": "Nicolas Maduro Cilia Flores Venezuela negociaciones 2022",
+      "sources": [
+        "bing",
+        "flickr",
+        "imgur",
+        "naver",
+        "google"
+      ],
+      "site_urls": [],
+      "site_depth": 1
+    },
+    {
+      "robot": "gobierno",
+      "year": 2022,
+      "query": "El Cartel de los Soles narcotrafico Fuerzas Armadas Venezuela 2022",
+      "sources": [
+        "bing",
+        "flickr",
+        "imgur",
+        "naver",
+        "google"
+      ],
+      "site_urls": [],
+      "site_depth": 1
+    },
+    {
+      "robot": "oposicion",
+      "year": 2022,
+      "query": "Maria Corina Machado inhabilitacion Venezuela oposicion 2022",
+      "sources": [
+        "bing",
+        "flickr",
+        "imgur",
+        "naver",
+        "google"
+      ],
+      "site_urls": [],
+      "site_depth": 1
+    },
+    {
+      "robot": "oposicion",
+      "year": 2022,
+      "query": "Torturas Venezuela DGCIM presos politicos Amnistia 2022",
+      "sources": [
+        "bing",
+        "flickr",
+        "imgur",
+        "naver",
+        "google"
+      ],
+      "site_urls": [],
+      "site_depth": 1
+    },
+    {
+      "robot": "gobierno",
+      "year": 2023,
+      "query": "Nicolas Maduro Diosdado Cabello elecciones primarias Venezuela 2023",
+      "sources": [
+        "bing",
+        "flickr",
+        "imgur",
+        "naver",
+        "google"
+      ],
+      "site_urls": [],
+      "site_depth": 1
+    },
+    {
+      "robot": "oposicion",
+      "year": 2023,
+      "query": "Maria Corina Machado primarias Venezuela oposicion 2023",
+      "sources": [
+        "bing",
+        "flickr",
+        "imgur",
+        "naver",
+        "google"
+      ],
+      "site_urls": [],
+      "site_depth": 1
+    },
+    {
+      "robot": "oposicion",
+      "year": 2023,
+      "query": "Edmundo Gonzalez Urrutia Venezuela candidato oposicion 2023",
+      "sources": [
+        "bing",
+        "flickr",
+        "imgur",
+        "naver",
+        "google"
+      ],
+      "site_urls": [],
+      "site_depth": 1
+    },
+    {
+      "robot": "gobierno",
+      "year": 2024,
+      "query": "Nicolas Maduro CNE elecciones presidenciales fraude Venezuela 2024",
+      "sources": [
+        "bing",
+        "flickr",
+        "imgur",
+        "naver",
+        "google"
+      ],
+      "site_urls": [],
+      "site_depth": 1
+    },
+    {
+      "robot": "gobierno",
+      "year": 2024,
+      "query": "Diosdado Cabello Jorge Rodriguez represion postelecciones Venezuela 2024",
+      "sources": [
+        "bing",
+        "flickr",
+        "imgur",
+        "naver",
+        "google"
+      ],
+      "site_urls": [],
+      "site_depth": 1
+    },
+    {
+      "robot": "gobierno",
+      "year": 2024,
+      "query": "DGCIM CICPC detenciones terrorismo Venezuela postelecciones 2024",
+      "sources": [
+        "bing",
+        "flickr",
+        "imgur",
+        "naver",
+        "google"
+      ],
+      "site_urls": [],
+      "site_depth": 1
+    },
+    {
+      "robot": "oposicion",
+      "year": 2024,
+      "query": "Maria Corina Machado Edmundo Gonzalez fraude electoral Venezuela 2024",
+      "sources": [
+        "bing",
+        "flickr",
+        "imgur",
+        "naver",
+        "google"
+      ],
+      "site_urls": [],
+      "site_depth": 1
+    },
+    {
+      "robot": "oposicion",
+      "year": 2024,
+      "query": "Presos politicos Venezuela 2000 detenidos postelecciones 2024",
+      "sources": [
+        "bing",
+        "flickr",
+        "imgur",
+        "naver",
+        "google"
+      ],
+      "site_urls": [],
+      "site_depth": 1
+    },
+    {
+      "robot": "oposicion",
+      "year": 2024,
+      "query": "Rosinés Chávez Argenis Chavez Adan Chavez Venezuela 2024",
+      "sources": [
+        "bing",
+        "flickr",
+        "imgur",
+        "naver",
+        "google"
+      ],
+      "site_urls": [],
+      "site_depth": 1
+    },
+    {
+      "robot": "oposicion",
+      "year": 2024,
+      "query": "Libertad Venezuela ONU Amnistia Internacional represion 2024",
+      "sources": [
+        "bing",
+        "flickr",
+        "imgur",
+        "naver",
+        "google"
+      ],
+      "site_urls": [],
+      "site_depth": 1
+    },
+    {
+      "robot": "gobierno",
+      "year": 2025,
+      "query": "Nicolas Maduro inauguracion Venezuela gobierno 2025",
+      "sources": [
+        "bing",
+        "flickr",
+        "imgur",
+        "naver",
+        "google"
+      ],
+      "site_urls": [],
+      "site_depth": 1
+    },
+    {
+      "robot": "gobierno",
+      "year": 2025,
+      "query": "Diosdado Cabello Delcy Rodriguez Maduro Venezuela 2025",
+      "sources": [
+        "bing",
+        "flickr",
+        "imgur",
+        "naver",
+        "google"
+      ],
+      "site_urls": [],
+      "site_depth": 1
+    },
+    {
+      "robot": "oposicion",
+      "year": 2025,
+      "query": "Edmundo Gonzalez Urrutia exilio Maria Corina Venezuela 2025",
+      "sources": [
+        "bing",
+        "flickr",
+        "imgur",
+        "naver",
+        "google"
+      ],
+      "site_urls": [],
+      "site_depth": 1
+    },
+    {
+      "robot": "oposicion",
+      "year": 2025,
+      "query": "Venezuela represion exilio diaspora presos politicos 2025",
+      "sources": [
+        "bing",
+        "flickr",
+        "imgur",
+        "naver",
+        "google"
+      ],
+      "site_urls": [],
+      "site_depth": 1
+    },
+    {
+      "robot": "oposicion",
+      "year": 2025,
+      "query": "Lorem Saleh Tamara Suju derechos humanos Venezuela 2025",
+      "sources": [
+        "bing",
+        "flickr",
+        "imgur",
+        "naver",
+        "google"
+      ],
+      "site_urls": [],
+      "site_depth": 1
+    }
+  ]
+}
